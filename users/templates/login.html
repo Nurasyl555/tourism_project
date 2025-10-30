@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="wrapper">
+  <form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    <h2>Вход</h2>
+
+    {% if form.non_field_errors %}
+      <div style="color: #ff9a9e; margin-bottom: 15px; font-size: 14px;">
+        {% for error in form.non_field_errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="input-field">
+      {{ form.username }}
+      <label>{{ form.username.label }}</label>
+    </div>
+
+    <div class="input-field">
+      {{ form.password }}
+      <label>{{ form.password.label }}</label>
+    </div>
+
+    <div class="forget">
+      <label for="remember">
+        <input type="checkbox" id="remember">
+        <p>Запомнить меня</p>
+      </label>
+      <a href="#">Забыли пароль?</a>
+    </div>
+
+    <button type="submit">Войти</button>
+
+    <div class="register">
+      <p>Нет аккаунта? <a href="{% url 'signup' %}">Регистрация</a></p>
+    </div>
+  </form>
+</div>
+{% endblock %}

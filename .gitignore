@@ -1,0 +1,30 @@
+# Файл .env - ОБЯЗАТЕЛЬНО ИГНОРИРОВАТЬ
+.env
+.env.*
+
+# Виртуальное окружение
+venv/
+.venv/
+env/
+.env/
+
+# Python кэш
+__pycache__/
+*.pyc
+
+# Файлы IDE (VS Code, PyCharm)
+.vscode/
+.idea/
+
+# База данных
+db.sqlite3
+*.sqlite3
+
+# Медиафайлы (которые загружают пользователи)
+media/
+
+# Статические файлы (которые собирает collectstatic)
+staticfiles/
+
+# Логи
+*.log
