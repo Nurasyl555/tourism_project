@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="wrapper" style="max-width: 900px; padding: 40px; text-align: left; color: #fff;">
+    
+    <h2 style="text-align: center; margin-bottom: 10px; color: #ffdde1; font-size: 2.5rem;">
+        {{ attraction.name }}
+    </h2>
+    
+    <p style="text-align: center; font-size: 1rem; opacity: 0.8; margin-bottom: 30px;">
+        {{ attraction.region.region_name }} | {{ attraction.category.category_name }}
+    </p>
+    
+    <p style="font-size: 1.1rem; line-height: 1.7;">
+        {{ attraction.description }}
+    </p>
+    
+    <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; margin-top: 25px;">
+        <strong>Координаты:</strong> 
+        Latitude: {{ attraction.latitude }}, Longitude: {{ attraction.longitude }}
+        <br>
+        <small>(Здесь в будущем будет интеграция Google/Yandex Maps)</small>
+    </div>
+</div>
+
+<div class="wrapper" style="max-width: 900px; padding: 40px; text-align: left; color: #fff; margin-top: 30px;">
+    <h3 style="text-align: center; margin-bottom: 30px;">Отзывы ({{ reviews.count }})</h3>
+    
+    {% for review in reviews %}
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 15px; margin-bottom: 15px;">
+            <p><strong>{{ review.user.username }}</strong> (Рейтинг: {{ review.rating }})</p>
+            <p style="margin-top: 5px;">{{ review.comment }}</p>
+            <small style="opacity: 0.7;">{{ review.created_at|date:"d M Y" }}</small>
+        </div>
+    {% empty %}
+        <p style="text-align: center;">Для этого места пока нет отзывов.</p>
+    {% endfor %}
+</div>
+
+<div style="text-align: center; margin-top: 30px;">
+    <a href="{% url 'home' %}" style="color: #fff; text-decoration: none;">
+        &larr; Вернуться на главную
+    </a>
+</div>
+
+{% endblock %}

@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="wrapper" style="text-align: left; max-width: 600px; padding: 40px;">
+
+<div class="wrapper" style="text-align: left; max-width: 600px; padding: 40px; margin-bottom: 30px;">
     
     {% if user.is_authenticated %}
         <h2 style="text-align: center;">Привет, {{ user.username }}!</h2>
@@ -27,4 +28,36 @@
         </div>
     {% endif %}
 </div>
+
+<div class="wrapper" style="max-width: 900px; padding: 40px; text-align: left; color: #fff;">
+    <h2 style="text-align: center; margin-bottom: 30px;">Популярные места</h2>
+    
+    {% if attractions %}
+        <ul style="list-style-type: none;">
+            
+            {% for attraction in attractions %}
+                <li style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 10px; margin-bottom: 15px;">
+                    
+                    <h3 style="color: #ffdde1; font-size: 1.5rem;">
+                        <a href="{% url 'main:attraction_detail' attraction.id %}" style="text-decoration: none; color: inherit;">
+                            {{ attraction.name }}
+                        </a>
+                    </h3>
+                    
+                    <p style="margin-top: 10px; font-size: 1rem; line-height: 1.6;">
+                        {{ attraction.description }}
+                    </p>
+                    
+                    <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.7;">
+                        <strong>Регион:</strong> {{ attraction.region.region_name }} <br>
+                        <strong>Категория:</strong> {{ attraction.category.category_name }}
+                    </p>
+                </li>
+            {% endfor %}
+            </ul>
+    {% else %}
+        <p style="text-align: center;">Пока нет достопримечательностей для отображения.</p>
+    {% endif %}
+</div>
+
 {% endblock %}

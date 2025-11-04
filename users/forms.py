@@ -2,35 +2,37 @@
 
 from django import forms
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
-# Мы возвращаемся к стандартной, встроенной модели User
-from django.contrib.auth.models import User
+# 1. ИЗМЕНЕНИЕ: Импортируем вашу кастомную модель
+from .models import CustomUser 
 
 class SignUpForm(UserCreationForm):
     """
     Форма регистрации.
-    Email ТЕПЕРЬ НЕ ОБЯЗАТЕЛЬНЫЙ.
+    Теперь она основана на CustomUser.
     """
-    # Мы переопределяем email, чтобы сделать его необязательным
     email = forms.EmailField(
         max_length=200,
-        required=False, # <-- Вот ГЛАВНОЕ ИЗМЕНЕНИЕ
-        help_text='Необязательное поле.',
-        widget=forms.EmailInput(attrs={'required': ''}) # Мы оставляем required для CSS
+        required=True, # (Рекомендую сделать email обязательным для вашего проекта)
+        help_text='Обязательное поле.',
+        widget=forms.EmailInput(attrs={'required': ''})
     )
 
     class Meta(UserCreationForm.Meta):
         """
-        Мы наследуем Meta от UserCreationForm и добавляем 'email'.
+        Мы наследуем Meta и меняем модель.
         """
-        model = User
-        fields = UserCreationForm.Meta.fields + ('email',)
+        # 2. ИЗМЕНЕНИЕ: Указываем Django использовать вашу модель
+        model = CustomUser
+        # 3. ИЗМЕНЕНИЕ: 'email' теперь обязателен, 
+        #    поэтому мы можем использовать стандартные поля AbstractUser
+        fields = ('username', 'email') # (Пароли обрабатываются автоматически)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         
-        # Добавляем 'required' для CSS (для username и паролей)
+        # Добавляем 'required' для CSS
         self.fields['username'].widget.attrs.update({'required': ''})
-        # self.fields['email'].widget.attrs.update({'required': ''}) # Убрали required для email
+        self.fields['email'].widget.attrs.update({'required': ''})
         self.fields['password1'].widget.attrs.update({'required': ''})
         self.fields['password2'].widget.attrs.update({'required': ''})
         
@@ -41,11 +43,11 @@ class SignUpForm(UserCreationForm):
 class LoginForm(AuthenticationForm):
     """
     Форма входа.
-    Теперь используем 'username' (Имя пользователя) для входа.
+    (Ее можно оставить как есть, она работает с 
+    любой моделью пользователя, если 'username' является полем)
     """
-    # Возвращаем стандартное поле 'username'
     username = forms.CharField(
-        label='Имя пользователя', # <-- Изменено с 'Email'
+        label='Имя пользователя',
         widget=forms.TextInput(attrs={'required': ''})
     )
     
